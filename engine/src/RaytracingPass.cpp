@@ -205,6 +205,7 @@ void RaytracingPass::pushSceneDescriptors(VkCommandBuffer cmdBuffer, const Frame
         {BINDING_INSTANCES, frame.instances.buffer()},
         {BINDING_SCENE_PAIRS, frame.scenePairs.buffer()},
         {BINDING_DEBUG_LINES, frame.debugLines.buffer()},
+        {BINDING_LOCATIONS, frame.locations.buffer()}
     };
     static_assert(std::size(images) + std::size(buffers) == BINDING_COUNT);
 
@@ -263,6 +264,8 @@ void RaytracingPass::Record(VkCommandBuffer cmdBuffer, uint32_t frameIndex, cons
     writeFrameBuffer(frame.instances, data.instances, "Instances");
     writeFrameBuffer(frame.scenePairs, data.scenePairs, "Scene BVH node pairs");
     writeFrameBuffer(frame.debugLines, data.debugLines, "Debug lines");
+    writeFrameBuffer(frame.locations, data.locations, "Locations");  // PGANOTE: ADDED THIS
+
 
     // A degenerate camera keeps the previous orientation
     const Camera& camera = scene.GetCamera();
@@ -286,6 +289,7 @@ void RaytracingPass::Record(VkCommandBuffer cmdBuffer, uint32_t frameIndex, cons
     pushConstants.debugLineCount = static_cast<uint32_t>(data.debugLines.size());
     pushConstants.sampleIndex = m_sampleIndex;
     pushConstants.frameIndex = m_frameIndex++;
+    pushConstants.locationCount = static_cast<uint32_t>(data.locations.size()); // PGANOTE: ADDED THIS
 
     m_context.BeginLabel(cmdBuffer, "Raytracing");
     // The previous frame's dispatch wrote the accumulation image this one reads

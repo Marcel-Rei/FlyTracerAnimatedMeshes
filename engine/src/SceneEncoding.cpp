@@ -139,5 +139,9 @@ FrameData EncodeFrame(const GameScene& scene, const MeshTable& table) {
     }
 
     frame.debugLines.append_range(encoded(scene.GetDebugLines()));
+
+    frame.locations.append_range(scene.GetSceneData().locations | std::views::transform([](TriVector const& point) {
+        return Gpu::EncodePoint(point);
+    }));
     return frame;
 }

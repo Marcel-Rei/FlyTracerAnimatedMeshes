@@ -88,6 +88,26 @@ void GameScene::Shutdown() {
     }
 }
 
+// PGANOTE: ADDED THIS
+void GameScene::AddLocation(TriVector const &location)
+{
+    m_sceneData.locations.emplace_back(Euclidean(location));
+}
+
+// PGANOTE: ADDED THIS
+void GameScene::AddLocation(std::vector<TriVector> const &location)
+{
+    std::ranges::for_each(location, [this](TriVector const& location) {
+        AddLocation(location);
+    });
+}
+
+// PGANOTE: ADDED THIS
+void GameScene::ClearLocations()
+{
+    m_sceneData.locations.clear();
+}
+
 void GameScene::updateFPS(float deltaTime) noexcept {
     m_fpsAccumulator += deltaTime;
     ++m_fpsFrameCount;

@@ -121,4 +121,9 @@ NodePair Encode(const ::NodePair& pair, int32_t pairOffset, int32_t recordOffset
     return gpu;
 }
 
+    // PGANOTE: Self
+Float3 EncodePoint(TriVector const &point)
+{
+   return toArray(Euclidean(point));
+}
 } // namespace Gpu

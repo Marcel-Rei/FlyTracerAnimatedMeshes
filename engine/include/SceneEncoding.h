@@ -56,6 +56,7 @@ struct FrameData {
     std::vector<Gpu::MeshInstance> instances;  // The drawn instances, in the top-level BVH's leaf order
     std::vector<Gpu::NodePair> scenePairs;     // The top-level BVH, over the instances in world space
     std::vector<Gpu::DebugLine> debugLines;
+    std::vector<Gpu::Float3> locations;
 };
 
 // The scene's meshes must still match the table (see MeshesChanged). An instance is drawn when it is

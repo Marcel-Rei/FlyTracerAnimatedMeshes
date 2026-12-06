@@ -126,6 +126,7 @@ struct PushConstants {
     uint32_t maxBounces;
     float exposure;
     uint32_t frameIndex;  // Counts every frame, so random numbers differ even while accumulation restarts
+    uint32_t locationCount;
 };
 
 static_assert(sizeof(Vertex) == 32);
@@ -138,7 +139,7 @@ static_assert(sizeof(DebugLine) == 48);
 static_assert(sizeof(Edge) == 24);
 static_assert(sizeof(EdgeTriangle) == 16);
 static_assert(sizeof(NodePair) == 64 && offsetof(NodePair, index) == 48);
-static_assert(sizeof(PushConstants) == 72 && offsetof(PushConstants, frameIndex) == 68);
+static_assert(sizeof(PushConstants) == 76 && offsetof(PushConstants, locationCount) == 72); // changed to 72->76 I am passing one more int changed to locationCount from frameIndex, because locationCount is last now
 static_assert(sizeof(PushConstants) <= 128, "Vulkan only guarantees 128 bytes of push constants");
 
 // sRGB transfer function, per channel
@@ -157,5 +158,6 @@ static_assert(sizeof(PushConstants) <= 128, "Vulkan only guarantees 128 bytes of
 [[nodiscard]] EdgeTriangle Encode(const TriangleEdges& edges, uint32_t edgeOffset, uint32_t triangle);
 // The offsets of the mesh's first pair and first record in the buffers of all meshes
 [[nodiscard]] NodePair Encode(const ::NodePair& pair, int32_t pairOffset, int32_t recordOffset);
+[[nodiscard]] Float3 EncodePoint(TriVector const& point); // PGANOTE: added this
 
 } // namespace Gpu

@@ -61,6 +61,7 @@ private:
         VulkanHelpers::Buffer instances;
         VulkanHelpers::Buffer scenePairs;
         VulkanHelpers::Buffer debugLines;
+        VulkanHelpers::Buffer locations; // PGANOTE: added this
     };
 
     void createImages(VkExtent2D extent);

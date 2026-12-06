@@ -132,6 +132,7 @@ struct SceneData {
     std::vector<Sphere> spheres;
     std::vector<Plane> planes;
     std::vector<Light> lights;
+    std::vector<TriVector> locations; // PGANOTE: added this for passing
 };
 
 } // namespace Scene

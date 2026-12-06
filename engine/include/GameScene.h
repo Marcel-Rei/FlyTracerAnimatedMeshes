@@ -130,6 +130,9 @@ protected:
     void SetDebugDrawEnabled(bool enabled) noexcept { m_debugDrawEnabled = enabled; }
     [[nodiscard]] bool IsDebugDrawEnabled() const noexcept { return m_debugDrawEnabled; }
 
+    void AddLocation(TriVector const& location);
+    void AddLocation(std::vector<TriVector >const& location);
+    void ClearLocations();
 private:
     void updateFPS(float deltaTime) noexcept;
     uint32_t addLight(const Scene::Light& light);

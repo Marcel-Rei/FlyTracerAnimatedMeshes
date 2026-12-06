@@ -181,6 +181,9 @@ vec3 brdf(Surface surface, TriVector V, TriVector L) {
 
 // Light leaving the surface towards V: ambient plus every unoccluded light
 vec3 shade(Surface surface, TriVector V) {
+
+    return vec3(1,0,0);
+
     if (surface.material.shadingMode == SHADING_FLAT) {
         return surface.albedo;
     }
@@ -194,6 +197,15 @@ vec3 shade(Surface surface, TriVector V) {
         if (NdotL <= 0.0 || isOccluded(surface, light)) continue;
         color += brdf(surface, V, light.direction) * light.radiance * NdotL;
     }
+
+    // PGANOTE: ADDED THIS
+     for (uint i = 0u; i < pc.locationCount; ++i) {
+            vec3 toLocation = locations[i] - surface.position.xyz;
+            float distance = length(toLocation);
+            float NdotL = dot(surface.normal.xyz, toLocation / distance);
+            if (NdotL <= 0.0) continue;
+            color += surface.albedo / PI * NdotL * 5 / (distance * distance);
+        }
     return color;
 }
 

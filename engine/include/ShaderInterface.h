@@ -19,7 +19,8 @@
 #define BINDING_INSTANCES 12
 #define BINDING_SCENE_PAIRS 13
 #define BINDING_DEBUG_LINES 14
-#define BINDING_COUNT 15            // Bindings of the scene set, which is pushed every frame
+#define BINDING_LOCATIONS 15 // NOTE: ADDED
+#define BINDING_COUNT 16            // Bindings of the scene set, which is pushed every frame NOTE: ORIGINAL 15
 
 #define SET_SCENE 0
 #define SET_TEXTURES 1             // The texture array has a set of its own, written when the meshes change

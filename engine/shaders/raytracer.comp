@@ -63,6 +63,25 @@ vec3 traceRadiance(Ray ray, float pixelAngle, inout uint rng, out float firstHit
     }
     return radiance;
 }
+// PGANOTE
+vec3 drawLocations(Ray ray, float hitDistance, vec3 color) {
+    const float radius = 0.004;
+    vec3 origin = ray.origin.xyz;
+    vec3 direction = ray.direction.xyz;
+
+    for (uint i = 0u; i < pc.locationCount; ++i) {
+        vec3 toRay = origin - locations[i];
+        float b = dot(toRay, direction);
+        float c = dot(toRay, toRay) - radius * radius;
+        float discriminant = b * b - c;
+        if (discriminant < 0.0) continue;
+
+        float t = -b - sqrt(discriminant);
+        if (t > 0.0 && t < hitDistance) color = vec3(0.0, 0.0, 1.0);
+    }
+
+    return color;
+}
 
 void main() {
     ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
@@ -87,5 +106,8 @@ void main() {
 
     vec3 color = toneMapACES(average * pc.exposure);
     color = drawDebugLines(cameraRay(vec2(pixel) + 0.5, vec2(size)), hitDistance, pixelAngle, color);
+
+    color = drawLocations(cameraRay(vec2(pixel) + 0.5, vec2(size)), hitDistance, color);   // PGANOTE
+
     imageStore(outputImage, pixel, vec4(linearToSrgb(color), 1.0));
 }

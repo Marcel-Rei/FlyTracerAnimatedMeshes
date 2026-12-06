@@ -22,6 +22,8 @@ layout(binding = BINDING_LIGHTS) readonly buffer Lights { Light lights[]; };
 layout(binding = BINDING_INSTANCES) readonly buffer Instances { MeshInstance instances[]; };  // In top-level leaf order
 layout(binding = BINDING_SCENE_PAIRS, scalar) readonly buffer ScenePairs { NodePair scenePairs[]; };  // World space
 layout(binding = BINDING_DEBUG_LINES) readonly buffer DebugLines { DebugLine debugLines[]; };
+layout(binding = BINDING_LOCATIONS, scalar) readonly buffer Locations { vec3 locations[]; }; // NOTE: copied PGANOTE
+// scaler fixes everything somehow?
 
 layout(set = SET_TEXTURES, binding = BINDING_TEXTURES) uniform sampler2D textures[MAX_TEXTURES];  // sRGB images, sampled as linear
 
@@ -38,6 +40,7 @@ layout(push_constant) uniform PushConstants {
     uint maxBounces;
     float exposure;
     uint frameIndex;   // Counts every frame, so random numbers differ even while accumulation restarts
+    uint locationCount; // NOTE: ADDED
 } pc;
 
 #endif // BINDINGS_GLSL
