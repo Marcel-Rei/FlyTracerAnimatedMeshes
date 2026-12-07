@@ -102,7 +102,7 @@ bool Mesh::IsDirty() const
     return m_isDirty;
 }
 
-void Mesh::UpdateGeometry()
+void Mesh::UpdateBVH()
 {
     BuildBVH();
 }

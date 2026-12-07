@@ -41,7 +41,7 @@ public:
     // PGA added this
     void SetVertexPositionAndNormal(size_t index, TriVector const& position, TriVector const& normal);
     [[nodiscard]] bool IsDirty() const;
-    void UpdateGeometry();
+    void UpdateBVH();
 
     // OBJ with its MTL materials, which are looked up next to the OBJ file
     [[nodiscard]] bool LoadFromFile(const std::string& filename);
