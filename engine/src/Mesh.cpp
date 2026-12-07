@@ -89,9 +89,11 @@ PrincipalInertia principalFrame(std::array<Vector, 3> frame) {
 
 } // anonymous namespace
 
-void Mesh::SetVertexPosition(size_t index, const TriVector& position)
+void Mesh::SetVertexPositionAndNormal(size_t index, TriVector const& position, TriVector const& normal)
 {
-    m_vertices[index].position = Euclidean(position);
+    Vertex& vertex{ m_vertices[index] };
+    vertex.position = Euclidean(position);
+    vertex.normal = normal;
     m_isDirty = true;
 }
 
@@ -103,7 +105,6 @@ bool Mesh::IsDirty() const
 void Mesh::UpdateGeometry()
 {
     BuildBVH();
-    ComputeNormals();
 }
 
 bool Mesh::LoadFromFile(const std::string& filename) {

@@ -39,7 +39,7 @@ public:
     Mesh& operator=(Mesh&&) noexcept = default;
 
     // PGA added this
-    void SetVertexPosition(size_t index, const TriVector& position);
+    void SetVertexPositionAndNormal(size_t index, TriVector const& position, TriVector const& normal);
     [[nodiscard]] bool IsDirty() const;
     void UpdateGeometry();
 
