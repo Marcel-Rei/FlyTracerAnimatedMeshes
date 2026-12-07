@@ -91,7 +91,7 @@ PrincipalInertia principalFrame(std::array<Vector, 3> frame) {
 
 void Mesh::SetVertexPosition(size_t index, const TriVector& position)
 {
-    m_vertices[index].position = position;
+    m_vertices[index].position = Euclidean(position);
     m_isDirty = true;
 }
 

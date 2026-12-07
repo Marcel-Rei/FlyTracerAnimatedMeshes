@@ -182,8 +182,6 @@ vec3 brdf(Surface surface, TriVector V, TriVector L) {
 // Light leaving the surface towards V: ambient plus every unoccluded light
 vec3 shade(Surface surface, TriVector V) {
 
-    return vec3(1,0,0);
-
     if (surface.material.shadingMode == SHADING_FLAT) {
         return surface.albedo;
     }
