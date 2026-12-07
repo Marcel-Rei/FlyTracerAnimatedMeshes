@@ -95,8 +95,16 @@ MeshData EncodeMeshes(const std::vector<std::unique_ptr<Mesh>>& meshes, uint32_t
 }
 
 bool MeshesChanged(const MeshTable& table, const std::vector<std::unique_ptr<Mesh>>& meshes) {
-    return !std::ranges::equal(meshes | std::views::transform([](const auto& mesh) { return layoutOf(*mesh); }),
-                               table.layouts);
+
+    // PGANOTE modifed this
+    bool const layoutsChanged{!std::ranges::equal(meshes | std::views::transform([](const auto& mesh) { return layoutOf(*mesh); }),
+                               table.layouts)};
+
+    bool const isDirty {std::ranges::any_of(meshes, [](std::unique_ptr<Mesh> const& mesh) {
+        return mesh->IsDirty();
+    })};
+
+    return layoutsChanged || isDirty;
 }
 
 FrameData EncodeFrame(const GameScene& scene, const MeshTable& table) {
@@ -140,6 +148,7 @@ FrameData EncodeFrame(const GameScene& scene, const MeshTable& table) {
 
     frame.debugLines.append_range(encoded(scene.GetDebugLines()));
 
+    // PGANOTE
     frame.locations.append_range(scene.GetSceneData().locations | std::views::transform([](TriVector const& point) {
         return Gpu::EncodePoint(point);
     }));

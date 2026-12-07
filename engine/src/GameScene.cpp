@@ -162,7 +162,8 @@ uint32_t GameScene::AddMesh(std::unique_ptr<Mesh> mesh) {
     return meshId;
 }
 
-const Mesh* GameScene::GetMesh(uint32_t id) const noexcept {
+// PGANOTE removed const
+Mesh* GameScene::GetMesh(uint32_t id) const noexcept {
     return id < m_meshes.size() ? m_meshes[id].get() : nullptr;
 }
 

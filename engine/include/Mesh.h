@@ -38,6 +38,11 @@ public:
     Mesh(Mesh&&) noexcept = default;
     Mesh& operator=(Mesh&&) noexcept = default;
 
+    // PGA added this
+    void SetVertexPosition(size_t index, const TriVector& position);
+    [[nodiscard]] bool IsDirty() const;
+    void UpdateGeometry();
+
     // OBJ with its MTL materials, which are looked up next to the OBJ file
     [[nodiscard]] bool LoadFromFile(const std::string& filename);
 
@@ -90,4 +95,5 @@ private:
     std::vector<Vertex> m_vertices;
     std::vector<Triangle> m_triangles;
     std::vector<Scene::Material> m_materials;
+    bool m_isDirty;
 };

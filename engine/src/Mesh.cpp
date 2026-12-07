@@ -89,6 +89,23 @@ PrincipalInertia principalFrame(std::array<Vector, 3> frame) {
 
 } // anonymous namespace
 
+void Mesh::SetVertexPosition(size_t index, const TriVector& position)
+{
+    m_vertices[index].position = position;
+    m_isDirty = true;
+}
+
+bool Mesh::IsDirty() const
+{
+    return m_isDirty;
+}
+
+void Mesh::UpdateGeometry()
+{
+    BuildBVH();
+    ComputeNormals();
+}
+
 bool Mesh::LoadFromFile(const std::string& filename) {
     std::string mtlBasePath = std::filesystem::path(filename).parent_path().string();
     if (!mtlBasePath.empty()) {

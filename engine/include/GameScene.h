@@ -80,7 +80,7 @@ protected:
     // to a missing vertex or material, or a position is not a finite point. A mesh without materials
     // gets the default material.
     uint32_t AddMesh(std::unique_ptr<Mesh> mesh);
-    [[nodiscard]] const Mesh* GetMesh(uint32_t id) const noexcept;
+    [[nodiscard]] Mesh* GetMesh(uint32_t id) const noexcept;
     // Throws std::out_of_range for an invalid mesh id or material index
     [[nodiscard]] Scene::Material& GetMeshMaterial(uint32_t meshId, size_t index);
 
